@@ -20,6 +20,8 @@ jobs:
         with:
           persist-credentials: true
       - name: Pobierz publiczne dane YouTube i GitHuba
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git ls-remote --exit-code origin refs/heads/feeds; then
             git fetch --depth 1 origin feeds
@@ -38,3 +40,4 @@ jobs:
             git push origin HEAD:feeds
           fi
           test -s youtube.json
+          test -s github.json
