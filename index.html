@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheZenyx — gry, aplikacje i oprawy streamów</title>
+  <meta name="description" content="Portfolio TheZenyx. Zobacz moje gry, strony, animacje 3D i narzędzia dla streamerów, od Rejtan Timeline po sceny OBS.">
+  <meta name="theme-color" content="#04070b">
+  <link rel="canonical" href="https://zenyyys.github.io/">
+  <meta property="og:url" content="https://zenyyys.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="TheZenyx — portfolio">
+  <meta property="og:description" content="Gry, aplikacje, animacje 3D i oprawy streamów.">
+  <meta property="og:image" content="https://zenyyys.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="twitch" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 1 5v15h5v4l4-4h4l9-9V1Zm2 2h14v7l-4 4h-4l-3 3v-3H7Zm4 3h2v5h-2Zm5 0h2v5h-2Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.19a10.94 10.94 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.06.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.15v3.17c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M23.5 6.3a3 3 0 0 0-2.1-2.1C19.5 3.7 12 3.7 12 3.7s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3a32 32 0 0 0 0 11.4 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1 32 32 0 0 0 0-11.4ZM9.6 8.4l6.3 3.6-6.3 3.6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#projekty">Przejdź do projektów</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#start" aria-label="TheZenyx — start"><img class="logo" src="assets/zeny.png" alt="TheZenyx" width="300" height="162"></a>
+      <nav id="menu" aria-label="Główne">
+        <a href="#start" aria-current="location">Start</a>
+        <a href="#projekty">Projekty</a>
+        <a href="#o-mnie">O mnie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="social">
+        <a href="https://github.com/zenyyys" aria-label="GitHub"><svg><use href="#github"/></svg></a>
+        <a href="https://www.twitch.tv/thezenyx" aria-label="Twitch"><svg><use href="#twitch"/></svg></a>
+        <a href="https://www.youtube.com/@HISTORIANAPATYKU" aria-label="YouTube"><svg><use href="#youtube"/></svg></a>
+      </div>
+      <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="start" class="hero" aria-label="Wprowadzenie">
+      <div class="art" aria-hidden="true">
+        <img src="assets/raven.webp" alt="" fetchpriority="high" class="scene current">
+        <img src="assets/castle.webp" alt="" fetchpriority="low" class="scene">
+        <img src="assets/feather.webp" alt="" fetchpriority="low" class="scene">
+        <div class="stars"></div>
+        <i class="flare"></i>
+      </div>
+      <div class="wrap intro">
+        <div class="eyebrow">Developer <i></i> Streamer <i></i> Twórca</div>
+        <h1>TheZenyx</h1>
+        <p>Tworzę gry, aplikacje i animacje 3D.<br>Streamuję na Twitchu i buduję sceny do OBS.</p>
+        <div class="actions">
+          <a class="cta" href="#projekty">Zobacz projekty <svg class="down"><use href="#arrow"/></svg></a>
+          <a class="cta ghost" href="https://www.twitch.tv/thezenyx"><svg><use href="#twitch"/></svg>Mój Twitch</a>
+        </div>
+      </div>
+      <div class="wrap controls">
+        <div class="switch" role="group" aria-label="Tła z moich scen OBS">
+          <button aria-label="Poprzednie tło" data-step="-1"><svg class="flip"><use href="#chevron"/></svg></button>
+          <span aria-live="polite" class="sr">Kruk na tle zaćmienia</span>
+          <span class="meter" aria-hidden="true"><b>01</b><span><i></i></span>03</span>
+          <button aria-label="Następne tło" data-step="1"><svg><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="projekty" class="wrap projects">
+      <div class="section-top">
+        <h2>Wybrane projekty</h2>
+        <div class="filters" role="group" aria-label="Filtr projektów">
+          <button aria-pressed="true">Wszystkie</button>
+          <button aria-pressed="false">Gry</button>
+          <button aria-pressed="false">Aplikacje</button>
+          <button aria-pressed="false">3D</button>
+          <button aria-pressed="false">Streaming</button>
+        </div>
+      </div>
+      <div class="grid"></div>
+      <noscript>Włącz JavaScript, aby otworzyć galerię. Moje projekty znajdziesz też na <a href="https://github.com/zenyyys">GitHubie</a>.</noscript>
+    </section>
+    <section id="o-mnie" class="about">
+      <div class="wrap">
+        <h2>O mnie</h2>
+        <p>Cześć, tu Zen. Na Twitchu znajdziesz mnie jako <strong>TheZenyx</strong>. Gram w FPS-y, horrory i gry fabularne. Po streamie odpalam edytor kodu albo Blendera.</p>
+        <p>Lubię od razu testować swoje pomysły na żywo. W Voxorze dałem głos wiadomościom z czatu, a w Blenderze zbudowałem skrzydła, które zasłaniają ekran na czas zmiany sceny. Montuję też filmy na kanał <a href="https://www.youtube.com/@HISTORIANAPATYKU">Historia na patyku</a>.</p>
+      </div>
+    </section>
+    <section id="kontakt" class="wrap contact">
+      <div><h2>Kontakt</h2><p>Masz pomysł na wspólny projekt?<br>Napisz do mnie szeptem na Twitchu.</p></div>
+      <div class="links">
+        <a href="https://www.twitch.tv/thezenyx"><svg><use href="#twitch"/></svg>Twitch <span>TheZenyx</span><svg><use href="#out"/></svg></a>
+        <a href="https://github.com/zenyyys"><svg><use href="#github"/></svg>GitHub <span>zenyyys</span><svg><use href="#out"/></svg></a>
+        <a href="https://www.youtube.com/@HISTORIANAPATYKU"><svg><use href="#youtube"/></svg>YouTube <span>Historia na patyku</span><svg><use href="#out"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© TheZenyx</span><a href="#start">Wróć na górę <svg class="up"><use href="#arrow"/></svg></a></footer>
+  <dialog aria-labelledby="title">
+    <button class="close" aria-label="Zamknij"><svg><use href="#cross"/></svg></button>
+    <div class="preview"></div>
+    <div class="details">
+      <div class="thumbs" role="group" aria-label="Materiały projektu"></div>
+      <div class="meta"></div>
+      <h2 id="title"></h2>
+      <p class="description"></p>
+      <div class="extra"></div>
+    </div>
+  </dialog>
+  <template id="credits">
+    <small>Model Ferrari 458 Italia autorstwa <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6">vicent091036</a> na licencji <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> z <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf">three.js</a>. Zmiany obejmują lakier, nadwozie, szyby, oświetlenie, koła, kierowcę, animację i efekty wody. Otoczenie i HDRI pochodzą z <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</small>
+  </template>
+</body>
+</html>
