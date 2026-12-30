@@ -1,4 +1,5 @@
-import * as T from './vendor/three.js';
+import * as T from './vendor/three.js?v=4';
+export {lights, radial, rigKing, prepareCar, prepareKite};
 
 const $ = selector => document.querySelector(selector);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -52,7 +53,7 @@ function radial(color) {
   return new T.CanvasTexture(c);
 }
 
-function rigKing(model, glow) {
+function rigKing(model, glow, seated=false) {
   const bones = {}, eyes = [], pupils = [];
   model.updateMatrixWorld(true);
   model.traverse(o => {
@@ -84,6 +85,23 @@ function rigKing(model, glow) {
   }
   const arms = [['left',1],['right',-1]];
   for(const [side,d] of arms) {
+    if (seated) {
+      const rotate = (axis,angle)=>new T.Quaternion().setFromAxisAngle(new T.Vector3(...axis),angle);
+      const X=r=>rotate([1,0,0],r),Y=r=>rotate([0,1,0],r),Z=r=>rotate([0,0,1],r);
+      const put=(name,rotation)=>{
+        const {o,base,inv,world}=bones[side+name];
+        o.quaternion.copy(base).multiply(inv).multiply(rotation).multiply(world);
+      };
+      const thigh=Y(d*.213).multiply(X(-1.42));
+      put('UpperLeg',thigh);
+      put('LowerLeg',thigh.clone().invert().multiply(Y(d*.12)));
+      put('Foot',Y(.08*d));
+      const arm=Z(-1.113*d).multiply(Y(-.235*d));
+      put('UpperArm',arm);
+      put('LowerArm',arm.clone().invert().multiply(Z(-.48*d)).multiply(Y(-1.55*d)));
+      put('Hand',Z(-.16*d));
+      continue;
+    }
     pose(side+'UpperArm',0,0,-1.30*d);
     pose(side+'LowerArm',-.06,-.29*d,-.08*d);
   }
@@ -92,7 +110,7 @@ function rigKing(model, glow) {
     const blink = Math.pow(Math.max(0,Math.cos(time*1.42+.36*Math.sin(time*.75)+2)),330);
     for(const eye of eyes) eye.morphTargetInfluences[eye.morphTargetDictionary.Close] = blink;
     pupils.forEach((s,i) => {s.visible = !wire;s.material.opacity = i===2 ? .5 : (1-blink)*(.68+.08*breath)});
-    model.position.y = .005*breath;
+    model.position.y = seated ? -.38+.003*breath : .005*breath;
     pose('chest',-.013*breath,look*.13,.012*Math.cos(time*1.09));
     pose('head',.019+.026*Math.sin(time*1.39)+pitch,look+.065*Math.sin(time*.84),.028*Math.cos(time*.98));
     for (const [side,d] of arms) {

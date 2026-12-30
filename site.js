@@ -153,6 +153,11 @@ function openProject(project) {
   $('.description').textContent = project.description;
   const extra = $('.extra');
   extra.replaceChildren();
+  if (project.media[0][0] === 'throne' && !$('#sala').open) {
+    const link = $('.enter-hall').cloneNode(true);
+    link.lastChild.textContent = ' Wejdź do sali';
+    extra.append(link);
+  }
   if (project.model) {
     const launch = $('.launch').cloneNode(true);
     launch.dataset.model = project.model;
@@ -200,7 +205,7 @@ const cards = projects.map(project => {
   const tile = document.createElement('article');
   tile.className = 'tile';
   tile.append(card);
-  if(project.link || project.model) {
+  if(project.link || project.model || cover === 'throne') {
     const shortcut = document.createElement(project.model ? 'button' : 'a');
     shortcut.className = 'shortcut';
     if (project.model) {
@@ -208,6 +213,10 @@ const cards = projects.map(project => {
       shortcut.setAttribute('aria-haspopup','dialog');
       shortcut.setAttribute('aria-label',project.name + ' w 3D');
       shortcut.innerHTML = '<svg><use href="#cube"/></svg>3D';
+    } else if (cover === 'throne') {
+      shortcut.href = '#sala';
+      shortcut.setAttribute('aria-haspopup','dialog');
+      shortcut.innerHTML = '<svg><use href="#crown"/></svg>Wejdź do sali';
     } else {
       shortcut.href = project.link[1];
       shortcut.textContent = project.link[0];
@@ -260,7 +269,7 @@ async function initStudio(){
   try {
     const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
     if (!context) return unavailable();
-    const {createStudio} = await import('./studio.js?v=3');
+    const {createStudio} = await import('./studio.js?v=4');
     engine = createStudio(canvas, context);
     if (studio.open) engine.show(studio.dataset.start);
   } catch (error) {
@@ -269,3 +278,29 @@ async function initStudio(){
   }
 }
 initStudio();
+
+const hall = $('#sala');
+let visit;
+async function enterHall() {
+  if (hall.open) return;
+  if (dialog.open) dialog.close();
+  hall.showModal();
+  if (location.hash !== '#sala') history.replaceState(null,'','#sala');
+  if (!visit) {
+    visit = import('./hall.js').then(({createHall}) => createHall(hall, projects, openProject));
+  }
+  try { (await visit).resume(); }
+  catch { $('.hall-loading').textContent = 'Nie udało się otworzyć sali. Wróć do galerii i odśwież stronę.'; }
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('a[href="#sala"]')) return;
+  event.preventDefault();
+  enterHall();
+});
+$('#hall-close').onclick = () => hall.close();
+hall.addEventListener('close', () => {
+  if (location.hash === '#sala') history.replaceState(null,'',location.pathname+location.search);
+  window.dispatchEvent(new Event('scenechange'));
+});
+if (location.hash === '#sala') enterHall();
+addEventListener('hashchange',()=>{ if(location.hash === '#sala') enterHall(); });
