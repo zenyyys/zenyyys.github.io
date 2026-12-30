@@ -17,11 +17,13 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2Zm0 20V12L3 7m9 5 9-5M7.4 4.5l9.2 5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -51,11 +53,15 @@
   <main>
     <section id="start" class="hero" aria-label="Wprowadzenie">
       <div class="art" aria-hidden="true">
-        <img src="assets/raven.webp" alt="" fetchpriority="high" class="scene current">
+        <div class="scene throne current">
+          <div class="moon"></div>
+          <div id="mount"><img class="poster" src="assets/king.webp" alt="" fetchpriority="high"></div>
+        </div>
+        <img src="assets/raven.webp" alt="" class="scene">
         <img src="assets/castle.webp" alt="" fetchpriority="low" class="scene">
         <img src="assets/feather.webp" alt="" fetchpriority="low" class="scene">
         <div class="stars"></div>
-        <i class="flare"></i>
+        <i class="flare" hidden></i>
       </div>
       <div class="wrap intro">
         <div class="eyebrow">Developer <i></i> Streamer <i></i> Twórca</div>
@@ -63,14 +69,15 @@
         <p>Tworzę gry, aplikacje i animacje 3D.<br>Streamuję na Twitchu i buduję sceny do OBS.</p>
         <div class="actions">
           <a class="cta" href="#projekty">Zobacz projekty <svg class="down"><use href="#arrow"/></svg></a>
-          <a class="cta ghost" href="https://www.twitch.tv/thezenyx"><svg><use href="#twitch"/></svg>Mój Twitch</a>
+          <button class="cta ghost launch" data-model="king" aria-haspopup="dialog"><svg><use href="#cube"/></svg>Studio 3D</button>
+          <a class="cta ghost fallback" href="https://www.twitch.tv/thezenyx"><svg><use href="#twitch"/></svg>Mój Twitch</a>
         </div>
       </div>
       <div class="wrap controls">
-        <div class="switch" role="group" aria-label="Tła z moich scen OBS">
+        <div class="switch" role="group" aria-label="Sceny TheZenyx">
+          <span class="scene-title" aria-live="polite">Raven King</span>
           <button aria-label="Poprzednie tło" data-step="-1"><svg class="flip"><use href="#chevron"/></svg></button>
-          <span aria-live="polite" class="sr">Kruk na tle zaćmienia</span>
-          <span class="meter" aria-hidden="true"><b>01</b><span><i></i></span>03</span>
+          <span class="meter" aria-hidden="true"><b>01</b><span><i></i></span>04</span>
           <button aria-label="Następne tło" data-step="1"><svg><use href="#chevron"/></svg></button>
         </div>
       </div>
@@ -115,6 +122,32 @@
       <h2 id="title"></h2>
       <p class="description"></p>
       <div class="extra"></div>
+    </div>
+  </dialog>
+  <dialog id="studio" aria-label="Studio 3D">
+    <div class="studio-top">
+      <div class="studio-brand"><svg><use href="#cube"/></svg> Studio 3D</div>
+      <div class="selector" role="group" aria-label="Wybór modelu">
+        <button data-pick="king" aria-pressed="true">Raven King</button>
+        <button data-pick="458" aria-pressed="false">After Rain</button>
+      </div>
+      <button class="close" aria-label="Zamknij studio" autofocus><svg><use href="#cross"/></svg></button>
+    </div>
+    <div id="viewport">
+      <div class="orbit"></div>
+      <div class="floor"></div>
+      <div class="notice" role="status">Ładowanie modelu…</div>
+    </div>
+    <div class="studio-bottom">
+      <p class="hint">Przeciągnij, aby obrócić model</p>
+      <div class="tools" role="group" aria-label="Sterowanie modelem">
+        <button id="rotate" aria-pressed="false">Obrót 360°</button>
+        <button id="frame" aria-pressed="false">Cała postać</button>
+        <button id="variant" aria-pressed="false">Skrzydła</button>
+        <button id="wire" aria-pressed="false">Siatka</button>
+        <button id="reset">Reset</button>
+      </div>
+      <small id="author" hidden>Ferrari 458 Italia · <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6">vicent091036</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Zmieniono materiały, lakier i światła.</small>
     </div>
   </dialog>
   <template id="credits">

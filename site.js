@@ -2,7 +2,7 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const projects = [
   {
-    name: 'After Rain',
+    name: 'After Rain', model: '458',
     tags: ['3D'],
     meta: 'Animacja 3D  /  Blender',
     description: 'Sześć sekund driftu na mokrym asfalcie. W Blenderze zmieniłem wygląd Ferrari 458 Italia, ustawiłem kontrę kół i dodałem smugi wody. Na końcu zsynchronizowałem dźwięk silnika i opon z ruchem auta.',
@@ -14,7 +14,8 @@ const projects = [
     tags: ['Gry'],
     meta: 'Gra 2D  /  Godot',
     description: 'Render utknął na 99%, a zegar na 21:37. W tej przygodówce narzędzia do montażu działają na cały świat. Gracz zatrzymuje kadr, odwraca ujęcia i nagrywa własne echo, żeby znaleźć się w dwóch miejscach naraz.',
-    media: [['cursed', 'Plakat gry z Rejtanem i Królem Wiertarki'], ['room', 'Mieszkanie 2137'], ['cathedral', 'Katedra niedokończonych gier'], ['hydra', 'Walka z Hydrą']]
+    media: [['cursed', 'Zwiastun gry Rejtan — Ostatnia sekunda', 'rejtan'], ['room', 'Mieszkanie 2137'], ['cathedral', 'Katedra niedokończonych gier'], ['hydra', 'Walka z Hydrą']],
+    link: ['Zagraj na itch.io', 'https://zenyyys.itch.io/rejtan-cursed-timeline']
   },
   {
     name: 'Eclipse',
@@ -32,7 +33,7 @@ const projects = [
     link: ['Zobacz na GitHubie', 'https://github.com/zenyyys/voxora-tts']
   },
   {
-    name: 'Raven King',
+    name: 'Raven King', model: 'king',
     tags: ['3D','Streaming'],
     meta: 'Awatar 3D  /  Blender',
     description: 'Skrzydlaty awatar do OBS. Kamera śledzi ruchy głowy, mruganie i mowę, a model odtwarza je na ekranie. Po wyłączeniu kamery król nadal oddycha, rozgląda się i porusza skrzydłami.',
@@ -83,16 +84,17 @@ addEventListener('resize', trackSection);
 addEventListener('hashchange', trackSection);
 
 const scenes = $$('.scene');
-const names = ['Kruk na tle zaćmienia','Zamek w świetle księżyca','Srebrne pióro nad wodą'];
+const names = ['Raven King', 'Zaćmienie', 'Cytadela', 'Srebrne pióro'];
 let scene = 0;
 for (const button of $$('[data-step]')) {
   button.onclick = () => {
     scene = (scene + Number(button.dataset.step) + scenes.length) % scenes.length;
     scenes.forEach((img,i) => img.classList.toggle('current', scene === i));
-    $('.flare').hidden = scene !== 0;
+    $('.flare').hidden = scene !== 1;
     $('.meter b').textContent = '0' + (scene + 1);
     $('.meter i').style.transform = 'translateX(' + scene * 100 + '%)';
-    $('.switch .sr').textContent = names[scene];
+    $('.scene-title').textContent = names[scene];
+    window.dispatchEvent(new Event('scenechange'));
   };
 }
 for(let i = 0; i < 54; i++) {
@@ -110,7 +112,8 @@ function showMedia(project, index) {
   if (video) {
     const player = document.createElement('video');
     player.setAttribute('aria-label', title);
-    player.controls = player.playsInline = player.loop = true;
+    player.controls = player.playsInline = true;
+    player.loop = video !== 'rejtan';
     player.preload = 'none';
     player.poster = src;
     player.src = 'assets/' + video + '.mp4';
@@ -129,6 +132,12 @@ function openProject(project) {
   $('.description').textContent = project.description;
   const extra = $('.extra');
   extra.replaceChildren();
+  if (project.model) {
+    const launch = $('.launch').cloneNode(true);
+    launch.dataset.model = project.model;
+    launch.lastChild.textContent = ' Otwórz w 3D';
+    extra.append(launch);
+  }
   if (project.credits) extra.append($('#credits').content.cloneNode(true));
   if (project.link) {
     const link = document.createElement('a');
@@ -167,13 +176,75 @@ const cards = projects.map(project => {
     '</span><span class="caption"><span class="meta">' + project.meta + '</span><b>' + project.name +
     '</b><svg aria-hidden="true"><use href="#out"/></svg></span>';
   card.onclick = () => openProject(project);
-  $('.grid').append(card);
+  const tile = document.createElement('article');
+  tile.className = 'tile';
+  tile.append(card);
+  if(project.link || project.model) {
+    const shortcut = document.createElement(project.model ? 'button' : 'a');
+    shortcut.className = 'shortcut';
+    if (project.model) {
+      shortcut.dataset.model = project.model;
+      shortcut.setAttribute('aria-haspopup','dialog');
+      shortcut.setAttribute('aria-label',project.name + ' w 3D');
+      shortcut.innerHTML = '<svg><use href="#cube"/></svg>3D';
+    } else {
+      shortcut.href = project.link[1];
+      shortcut.textContent = project.link[0];
+      shortcut.innerHTML += '<svg><use href="#out"/></svg>';
+    }
+    tile.append(shortcut);
+  }
+  $('.grid').append(tile);
+  card.onpointermove = event => {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
+    card.style.setProperty('--tilt', 'rotateX(' + (0.5-y)*7 + 'deg) rotateY(' + (x-0.5)*9 + 'deg)');
+    card.style.setProperty('--shine', x*100+'% '+y*100+'%');
+  };
+  card.onpointerleave = () => card.removeAttribute('style');
   return card;
 });
 const filters = $$('.filters button');
 filters.forEach(button => button.onclick = () => {
   filters.forEach(item => item.setAttribute('aria-pressed', item === button));
-  cards.forEach((card, i) => card.hidden = button !== filters[0] && !projects[i].tags.includes(button.textContent));
+  cards.forEach((card, i) => card.parentNode.hidden = button !== filters[0] && !projects[i].tags.includes(button.textContent));
   trackSection();
 });
 trackSection();
+
+const studio = $('#studio');
+const notice = $('.notice');
+const canvas = document.createElement('canvas');
+let engine;
+function unavailable() {
+  document.body.classList.add('no-webgl');
+  notice.textContent = 'Podgląd 3D jest niedostępny. Filmy znajdziesz w galerii projektów.';
+  notice.hidden = false;
+  document.querySelectorAll('#studio .tools, #studio .selector, #studio .hint').forEach(el => el.hidden = true);
+  if (!scene) $('.switch [data-step="1"]').click();
+}
+canvas.addEventListener('webglcontextlost', unavailable);
+document.addEventListener('click', event => {
+  const launcher = event.target.closest('[data-model]');
+  if (!launcher) return;
+  if (dialog.open) dialog.close();
+  studio.showModal();
+  engine?.show(launcher.dataset.model);
+  studio.dataset.start = launcher.dataset.model;
+});
+$('#studio .close').onclick = () => studio.close();
+studio.addEventListener('close', () => engine?.leave());
+async function initStudio(){
+  try {
+    const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
+    if (!context) return unavailable();
+    const {createStudio} = await import('./studio.js');
+    engine = createStudio(canvas, context);
+    if (studio.open) engine.show(studio.dataset.start);
+  } catch (error) {
+    console.warn('Studio 3D', error);
+    unavailable();
+  }
+}
+initStudio();
