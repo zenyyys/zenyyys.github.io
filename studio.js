@@ -135,6 +135,29 @@ function prepareCar(model) {
   }};
 }
 
+function prepareKite(model) {
+  const rotors=[];
+  model.traverse(o=>{
+    if(o.name.startsWith('Rotor')) rotors.push(o);
+    if(!o.isMesh) return;
+    o.material.vertexColors=false;
+    if(o.material.name==='Coast_optic') o.material.emissive.set(0x10b6ff);
+  });
+  const box=new T.Box3().setFromObject(model);
+  const size=box.getSize(new T.Vector3());
+  model.position.sub(box.getCenter(new T.Vector3()));
+  const pivot=new T.Group();
+  pivot.add(model);
+  pivot.scale.setScalar(2.6/Math.max(size.x,size.z));
+  let speed=0,phase=0;
+  return {model:pivot, update:(_t,_x,_y,on,_wire,dt)=>{
+    speed=mix(speed,on?19:0,1-Math.exp(-dt*5));
+    phase+=dt*speed;
+    rotors.forEach((rotor,i)=>rotor.rotation.y=phase*(i===0||i===3?1:-1));
+    pivot.position.y=speed*.003*Math.sin(phase*.1);
+  }};
+}
+
 export function createStudio(canvas, context) {
   const studio=$('#studio'), mount=$('#mount'), viewport=$('#viewport'), notice=$('.notice');
   const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
@@ -158,7 +181,7 @@ export function createStudio(canvas, context) {
   const cache = new Map();
   function load(id) {
     if (!cache.has(id)) cache.set(id, loader.loadAsync('./models/'+id+'.glb').then(({scene:model})=>{
-      const asset = id==='king' ? {model,update:rigKing(model,glow)} : prepareCar(model);
+      const asset = id==='king' ? {model,update:rigKing(model,glow)} : id==='kite' ? prepareKite(model) : prepareCar(model);
       const materials = new Set();
       asset.model.traverse(o=>{if(o.isMesh && o.material.isMeshStandardMaterial) materials.add(o.material)});
       asset.materials=materials;
@@ -217,7 +240,7 @@ export function createStudio(canvas, context) {
     spread=mix(spread,Number(variant),k);
     const model=current.model;
     model.rotation.y=angle+(full ? 0 : look*.32+.03*Math.sin(time*.8));
-    current.update(time,look,pitch,king?spread:variant,wire);
+    current.update(time,look,pitch,king?spread:variant,wire,dt);
     const aspect=camera.aspect;
     let height, mid;
     if(king) {
@@ -235,7 +258,7 @@ export function createStudio(canvas, context) {
     dust.visible=!wire;
     renderer.render(scene,camera);
     if(!full) mount.classList.add('rendered');
-    if(!still || spin) schedule();
+    if(!still || spin || (selected==='kite' && variant)) schedule();
   }
 
   function controls() {
@@ -246,8 +269,8 @@ export function createStudio(canvas, context) {
   function reset(){
     drag=null;
     spin=frame=variant=wire=false;
-    target=angle=selected==='458' ? Math.PI-.81 : (inStudio()?0:-.19);
-    tilt=elevation=selected==='458' ? .18 : .03;
+    target=angle=selected==='458' ? Math.PI-.81 : selected==='kite'?Math.PI+.36:(inStudio()?0:-.19);
+    tilt=elevation=selected==='458' ? .18 : selected==='kite'?.31:.03;
     zoom=spread=0;
     controls();
   }
@@ -260,7 +283,7 @@ export function createStudio(canvas, context) {
     notice.textContent='Ładowanie modelu…';
     $('#author').hidden=id!=='458';
     $('#frame').textContent=id==='king'?'Cała postać':'Zbliżenie';
-    $('#variant').textContent=id==='king'?'Skrzydła':'Srebrny lakier';
+    $('#variant').textContent=id==='king'?'Skrzydła':id==='kite'?'Wirniki':'Srebrny lakier';
     for(const b of studio.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed',b.dataset.pick===id);
     $('.tools').hidden=true;
     try {
@@ -268,7 +291,7 @@ export function createStudio(canvas, context) {
       if(token!==generation) return;
       current=asset;
       scene.add(asset.model);
-      canvas.setAttribute('aria-label',(id==='king'?'Raven King':'After Rain')+' — obracaj strzałkami');
+      canvas.setAttribute('aria-label',(id==='king'?'Raven King':id==='kite'?'Kite':'After Rain')+' — obracaj strzałkami');
       notice.hidden=true;
       $('.tools').hidden=false;
       reset();

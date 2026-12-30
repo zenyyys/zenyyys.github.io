@@ -19,7 +19,9 @@
   <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="studio.css">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="channels.css">
+  <script defer src="site.js?v=3"></script>
+  <script defer src="channels.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -39,6 +41,7 @@
       <nav id="menu" aria-label="Główne">
         <a href="#start" aria-current="location">Start</a>
         <a href="#projekty">Projekty</a>
+        <a href="#kanaly">Kanały</a>
         <a href="#o-mnie">O mnie</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -96,6 +99,46 @@
       <div class="grid"></div>
       <noscript>Włącz JavaScript, aby otworzyć galerię. Moje projekty znajdziesz też na <a href="https://github.com/zenyyys">GitHubie</a>.</noscript>
     </section>
+    <section id="kanaly" class="wrap channels">
+      <div class="section-top">
+        <h2>Moje kanały</h2>
+        <div class="filters networks" role="group" aria-label="Wybierz kanał">
+          <button aria-pressed="true" aria-controls="films"><svg><use href="#youtube"/></svg>YouTube</button>
+          <button aria-pressed="false" aria-controls="live"><svg><use href="#twitch"/></svg>Twitch</button>
+          <button aria-pressed="false" aria-controls="code"><svg><use href="#github"/></svg>GitHub</button>
+        </div>
+      </div>
+      <div class="channel-body">
+        <div id="films">
+          <div class="channel-top">
+            <h3>Historia na patyku</h3>
+            <a href="https://www.youtube.com/@HISTORIANAPATYKU">Cały kanał <svg><use href="#out"/></svg></a>
+          </div>
+          <div class="screen">
+            <div class="watch"></div>
+            <div class="playlist" aria-label="Wybrane filmy"></div>
+          </div>
+          <a class="film-title"></a>
+        </div>
+        <div id="live" hidden>
+          <div class="channel-top">
+            <h3>TheZenyx <span id="on-air" role="status"></span></h3>
+            <a href="https://www.twitch.tv/thezenyx">Na Twitchu <svg><use href="#out"/></svg></a>
+          </div>
+          <div class="broadcast">
+            <div id="twitch-player"></div>
+            <a class="cta" href="https://www.twitch.tv/thezenyx"><svg><use href="#twitch"/></svg>Otwórz Twitch</a>
+          </div>
+        </div>
+        <div id="code" hidden>
+          <div class="channel-top">
+            <h3>Ostatnio aktualizowane</h3>
+            <a href="https://github.com/zenyyys?tab=repositories">GitHub <svg><use href="#out"/></svg></a>
+          </div>
+          <div class="repos"></div>
+        </div>
+      </div>
+    </section>
     <section id="o-mnie" class="about">
       <div class="wrap">
         <h2>O mnie</h2>
@@ -130,6 +173,7 @@
       <div class="selector" role="group" aria-label="Wybór modelu">
         <button data-pick="king" aria-pressed="true">Raven King</button>
         <button data-pick="458" aria-pressed="false">After Rain</button>
+        <button data-pick="kite" aria-pressed="false">Kite</button>
       </div>
       <button class="close" aria-label="Zamknij studio" autofocus><svg><use href="#cross"/></svg></button>
     </div>

@@ -25,6 +25,27 @@ const projects = [
     media: [['break', 'Przejścia między scenami na Twitchu', 'eclipse'], ['start', 'Odliczanie przed transmisją'], ['break', 'Przerwa z widokiem na zamek'], ['end', 'Plansza końcowa']]
   },
   {
+    name: 'Breakwater', model: 'kite',
+    tags: ['Gry','3D'],
+    meta: 'Gra 3D  /  Godot',
+    description: 'W Blenderze zbudowałem maszyny patrolujące nabrzeże w Nordhavn. Na ujęciach z gry widać, jak w porcie prezentują się dron Kite, robot Sentinel i gąsienicowy Mole. W studiu 3D możesz uruchomić cztery wirniki Kite’a.',
+    media: [['breakwater','Zwiastun Breakwater — Nordhavn','breakwater'], ['kite','Dron Kite nad nabrzeżem'], ['sentinel','Robot Sentinel w porcie'], ['mole','Mole na gąsienicach']]
+  },
+  {
+    name: 'Sala tronowa',
+    tags: ['3D','Streaming'],
+    meta: 'Scenografia 3D  /  Blender',
+    description: 'Scena do rozmów na Twitchu. Zamiast nakładać okno czatu na obraz, wbudowałem je w scenografię obok tronu. Zobacz, jak render z Blendera wygląda obok działającej wersji w OBS. W filmie pojawiają się błyski światła i przykładowe wiadomości.',
+    media: [['throne','Sala tronowa w Blenderze'], ['court','Scena OBS z testowym czatem i błyskawicami','throne'], ['hall','Pełny widok sceny w OBS']]
+  },
+  {
+    name: 'TK-04 i TK-17',
+    tags: ['3D'],
+    meta: 'Modele przemysłowe  /  Blender',
+    description: 'Dwa podejścia do modelowania zbiornika. W TK-04 połączyłem stalową konstrukcję schodów z teksturami farby i betonu. W TK-17 skupiłem się na geometrii pomostu, włazu, rur i mocowań. Zbliżenia pokazują detale, które znikają w szerokim kadrze.',
+    media: [['tank','Zbiornik TK-04 ze spiralnymi schodami'], ['valve','TK-04 — zawór i połączenie rur'], ['geo','Konstrukcja TK-17'], ['detail','TK-17 — właz i śruby mocujące']]
+  },
+  {
     name: 'Voxora Studio',
     tags: ['Aplikacje','Streaming'],
     meta: 'Aplikacja  /  Twitch',
@@ -205,7 +226,7 @@ const cards = projects.map(project => {
   card.onpointerleave = () => card.removeAttribute('style');
   return card;
 });
-const filters = $$('.filters button');
+const filters = $$('.projects .filters button');
 filters.forEach(button => button.onclick = () => {
   filters.forEach(item => item.setAttribute('aria-pressed', item === button));
   cards.forEach((card, i) => card.parentNode.hidden = button !== filters[0] && !projects[i].tags.includes(button.textContent));
@@ -239,7 +260,7 @@ async function initStudio(){
   try {
     const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
     if (!context) return unavailable();
-    const {createStudio} = await import('./studio.js');
+    const {createStudio} = await import('./studio.js?v=3');
     engine = createStudio(canvas, context);
     if (studio.open) engine.show(studio.dataset.start);
   } catch (error) {

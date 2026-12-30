@@ -1,0 +1,79 @@
+.projects{padding-bottom:68px}
+.channels{padding:60px 0 90px;border-top:1px solid var(--edge)}
+.networks button,.channel-top,.channel-top a,.repos a div,.repos strong,.channel-top h3{display:flex;align-items:center;gap:10px}
+.networks svg,.channel-top svg{width:17px;height:17px}
+.channel-body{padding:clamp(16px,2.3vw,40px);border:1px solid var(--edge);background:linear-gradient(124deg,#101d2c,#080e17 72%);border-radius:12px}
+.channel-top,.repos a div,.repos strong{justify-content:space-between}
+.channel-top{margin-bottom:22px}
+.channel-top h3{margin:0;font-size:clamp(20px,1.9vw,29px);letter-spacing:-.03em;line-height:1.2}
+.channel-top a,.film-title{font-size:15px;color:var(--ice)}
+.channel-top a:hover,.film-title:hover{color:white}
+.channel-top a{flex:none}
+.screen{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}
+.watch,.broadcast{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#02050a}
+.watch button,.watch img,.channel-body iframe,#twitch-player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch img{object-fit:cover}
+.watch .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62px;height:62px;font-size:23px;background:#060b14cc;border-color:#cfeaff7d;transition:.25s}
+.watch button:hover .play{background:var(--ice);color:#071524}
+.watch button:focus-visible{outline-offset:-4px}
+.film-title{display:inline-block;margin-top:16px}
+.playlist{overflow:auto;height:0;min-height:100%;scrollbar-color:#506985 transparent;scrollbar-width:thin;padding-right:10px}
+.playlist button{display:flex;align-items:center;text-align:left;width:100%;padding:11px 9px;border-radius:6px;gap:15px;line-height:1.35;outline-offset:-2px}
+.playlist button[aria-pressed=true]{color:var(--ice);background:#8aceff18}
+.playlist img{flex:none;width:30%;aspect-ratio:16/9;border-radius:4px;object-fit:cover}
+.playlist strong{font-size:clamp(14px,1.03vw,17px);display:block}
+.playlist small,.repos small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.playlist small{margin-top:5px}
+.broadcast{width:100%;max-width:980px;min-height:300px;margin:auto;background:linear-gradient(#0003,#020611a6),url(assets/raven.webp) center/cover}
+.broadcast:not(.playing) #twitch-player{opacity:0;pointer-events:none}
+.broadcast.playing .cta{display:none}
+.broadcast .cta{position:relative}
+#on-air:not(:empty){border-radius:5px;padding:5px 9px;text-transform:uppercase;letter-spacing:1.4px;font-size:11px;background:#23374c;color:#c1d9ee}
+#on-air.online{background:#a31c37;color:white}
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.repos a{display:flex;flex-direction:column;gap:14px;padding:22px;background:#060c13aa;border:1px solid var(--edge);border-radius:8px}
+.repos a:hover{border-color:var(--ice)}
+.repos strong{font-size:19px;overflow-wrap:anywhere}
+.repos strong span{color:var(--ice)}
+.repos p{color:var(--muted);font-weight:400}
+.repos a div{margin-top:auto}
+.repos small:first-child{color:var(--ice)}
+.tile .tank img{object-fit:contain;background:#3d454c}
+.tile .breakwater img{object-position:center}
+.thumbs button{min-height:34px}
+@media(min-width:741px) and (max-width:920px){nav{gap:16px}.studio-brand{font-size:10px;letter-spacing:1px}.selector button{padding-inline:10px}}
+@media(max-width:920px){
+  .screen{grid-template-columns:1fr}
+  .playlist{height:auto;min-height:0;max-height:236px}
+  .playlist img{max-width:126px}
+  .repos{grid-template-columns:1fr}
+  .channel-top a{font-size:13px}
+}
+@media(max-width:740px){
+  .projects{padding-bottom:44px}
+  .channels{padding:35px 0 55px}
+  .networks{max-width:360px;justify-content:flex-start}
+  .networks button{gap:6px;font-size:11px;padding-inline:9px}
+  .channel-top{gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .channel-top a{gap:6px}
+  .channel-top h3{font-size:19px}
+  .screen{gap:14px}
+  .watch .play{width:44px;height:44px;font-size:17px}
+  .playlist button{gap:10px;padding:9px 6px}
+  .playlist{max-height:213px;padding-right:4px}
+  .playlist strong{font-size:13px}
+  .playlist small{font-size:12px}
+  .film-title{font-size:13px}
+  .repos a{padding:16px}
+  .repos strong{font-size:17px}
+  .repos p{font-size:15px}
+  #studio .selector{gap:2px}
+  #studio .selector button{padding-inline:10px}
+}
+@media(max-width:470px){
+  .broadcast{min-height:210px}
+  .networks button{font-size:10px;padding-inline:6px;gap:4px}
+  .networks svg{width:14px}
+  .channel-top h3{font-size:17px}
+  #studio .selector button{padding-inline:7px;letter-spacing:.6px}
+}
