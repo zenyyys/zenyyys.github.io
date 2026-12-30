@@ -1,0 +1,40 @@
+name: Publiczne kanały
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/channels.yml', '.github/channels.py']
+
+permissions:
+  contents: write
+concurrency: public-channels
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+      - name: Pobierz publiczne dane YouTube i GitHuba
+        run: |
+          if git ls-remote --exit-code origin refs/heads/feeds; then
+            git fetch --depth 1 origin feeds
+            git worktree add -B feeds ../feeds FETCH_HEAD
+          else
+            git worktree add --detach ../feeds HEAD
+            git -C ../feeds switch --orphan feeds
+          fi
+          python3 .github/channels.py ../feeds
+          cd ../feeds
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.json'
+          if ! git diff --cached --quiet; then
+            git commit -m "Odśwież publiczne kanały"
+            git push origin HEAD:feeds
+          fi
+          test -s youtube.json
